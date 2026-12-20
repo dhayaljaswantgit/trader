@@ -1,14 +1,14 @@
-# Coolify deployment for AI Trader → https://trade.itspar.com
+# Coolify deployment for AI Trader → https://trade.jaswantdhayal.com
 #
 # In Coolify: New Resource → "Docker Compose" → this repo, this file.
 # Routing + TLS come from the Caddy labels below (coolify's caddy-docker-proxy) —
 # leave the UI "Domains" field EMPTY for this service, or Coolify adds a conflicting route (502).
-# DNS: A record trade.itspar.com → server IP.
+# DNS: A record trade.jaswantdhayal.com → server IP.
 #
 # Set env vars in Coolify's Environment Variables tab (mark secrets as secret). Minimum:
 #   DATABASE_URL          your existing Postgres (internal URL if it's a Coolify resource)
 #   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ALLOWED_EMAILS / SESSION_SECRET (openssl rand -hex 32)
-#   Google redirect URI:  https://trade.itspar.com/auth/google/callback
+#   Google redirect URI:  https://trade.jaswantdhayal.com/auth/google/callback
 # Migrations run on every start (Dockerfile CMD). LIVE Dhan orders need this server's public IPv4
 # whitelisted on Dhan (Static IP).
 
@@ -22,7 +22,7 @@ services:
       API_HOST: "0.0.0.0"
       API_PORT: "4000"
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL to your existing Postgres, e.g. postgresql://user:pass@host:5432/dhan_trader}
-      PUBLIC_URL: https://trade.itspar.com
+      PUBLIC_URL: https://trade.jaswantdhayal.com
       # Google sign-in: only ALLOWED_EMAILS can open the app (comma separated)
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
@@ -32,7 +32,7 @@ services:
       APP_USER: ${APP_USER:-jassu}
       APP_PASSWORD: ${APP_PASSWORD:-}
       BROKER: ${BROKER:-DHAN}
-      DHAN_REDIRECT_URL: ${DHAN_REDIRECT_URL:-https://trade.itspar.com/api/dhan/oauth/callback}
+      DHAN_REDIRECT_URL: ${DHAN_REDIRECT_URL:-https://trade.jaswantdhayal.com/api/dhan/oauth/callback}
       CRYPTO_USDINR: ${CRYPTO_USDINR:-93}
       CRYPTO_LEVERAGE: ${CRYPTO_LEVERAGE:-10}
       SQUARE_OFF_IST: ${SQUARE_OFF_IST:-15:15}
@@ -42,7 +42,7 @@ services:
     networks:
       - coolify   # Coolify's Caddy proxy lives here — without it Caddy can't reach the app (503)
     labels:
-      caddy: https://trade.itspar.com
+      caddy: https://trade.jaswantdhayal.com
       caddy_ingress_network: coolify
       caddy.reverse_proxy: "{{upstreams 4000}}"
       caddy.encode: zstd gzip
